@@ -1,0 +1,109 @@
+{
+  "scene": {
+    "version": 2,
+    "id": "demo-kick",
+    "name": "Démo kick",
+    "description": "",
+    "category": "Pop",
+    "tags": [],
+    "favorite": false,
+    "created": "2026-01-01T00:00:00Z",
+    "modified": "2026-01-01T00:00:00Z",
+    "gain": 0.35,
+    "energy": 0.5,
+    "sensitivity": 0.5,
+    "transition": "smooth",
+    "fade": 1200,
+    "bpm": null,
+    "meter": 4,
+    "unit": "seconds",
+    "interval": 5,
+    "fallback": 5,
+    "colors": [
+      [
+        255,
+        105,
+        30,
+        0
+      ],
+      [
+        120,
+        45,
+        205,
+        0
+      ]
+    ],
+    "base": {
+      "enabled": true,
+      "trigger": "periodic",
+      "kind": "fixed",
+      "targets": [
+        "tous"
+      ],
+      "palette": "",
+      "distribution": "alternate",
+      "low": 0.6,
+      "high": 0.6,
+      "priority": 10,
+      "property": "both",
+      "period": 4,
+      "duration": 800,
+      "attack": 100,
+      "release": 500,
+      "cooldown": 300,
+      "chance": 1,
+      "event": "note_on",
+      "zone": "",
+      "channel": null,
+      "note": null,
+      "minimum": 1,
+      "maximum": 127,
+      "curve": "linear"
+    },
+    "effects": [
+      {
+        "enabled": true,
+        "trigger": "midi",
+        "kind": "accent",
+        "targets": [
+          "tous"
+        ],
+        "palette": "",
+        "distribution": "uniform",
+        "low": 0,
+        "high": 0.75,
+        "priority": 70,
+        "property": "both",
+        "period": 4,
+        "duration": 350,
+        "attack": 0,
+        "release": 300,
+        "cooldown": 300,
+        "chance": 1,
+        "event": "note_on",
+        "zone": "kick",
+        "channel": null,
+        "note": null,
+        "minimum": 45,
+        "maximum": 127,
+        "curve": "linear"
+      }
+    ]
+  },
+  "groups": {
+    "tous": {
+      "name": "tous",
+      "zones": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ]
+    }
+  },
+  "palettes": {}
+}

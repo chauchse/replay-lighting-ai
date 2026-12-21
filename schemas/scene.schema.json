@@ -1,0 +1,444 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scene",
+    "groups",
+    "palettes"
+  ],
+  "properties": {
+    "scene": {
+      "$ref": "#/$defs/scene"
+    },
+    "groups": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "zones": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "B1",
+                "B2",
+                "B3",
+                "B4"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 512,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "name",
+          "zones"
+        ]
+      },
+      "maxProperties": 64,
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+      }
+    },
+    "palettes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "colors": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "minItems": 1,
+            "maxItems": 6
+          }
+        },
+        "required": [
+          "name",
+          "colors"
+        ]
+      },
+      "maxProperties": 64,
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+      }
+    }
+  },
+  "$defs": {
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "bpm": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 20,
+              "maximum": 300
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "const": 2
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "favorite": {
+          "type": "boolean"
+        },
+        "created": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "modified": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "energy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sensitivity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "transition": {
+          "enum": [
+            "linear",
+            "smooth",
+            "direct"
+          ]
+        },
+        "fade": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60000
+        },
+        "meter": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "unit": {
+          "enum": [
+            "seconds",
+            "beats",
+            "bars",
+            "hits"
+          ]
+        },
+        "interval": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "fallback": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "base": {
+          "$ref": "#/$defs/layer"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          },
+          "minItems": 0,
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "category",
+        "colors",
+        "bpm",
+        "version",
+        "tags",
+        "favorite",
+        "created",
+        "modified",
+        "gain",
+        "energy",
+        "sensitivity",
+        "transition",
+        "fade",
+        "meter",
+        "unit",
+        "interval",
+        "fallback",
+        "base",
+        "effects"
+      ]
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "trigger": {
+          "enum": [
+            "periodic",
+            "midi",
+            "manual"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "fixed",
+            "fade",
+            "breathe",
+            "pulse",
+            "alternate",
+            "sweep",
+            "chase",
+            "change",
+            "accent",
+            "transition",
+            "variation",
+            "random",
+            "blackout"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "minItems": 1,
+          "maxItems": 512,
+          "uniqueItems": true
+        },
+        "palette": {
+          "type": "string"
+        },
+        "distribution": {
+          "enum": [
+            "uniform",
+            "alternate",
+            "sequence",
+            "mirror",
+            "group",
+            "gradient",
+            "random"
+          ]
+        },
+        "low": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "high": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 90
+        },
+        "property": {
+          "enum": [
+            "color",
+            "gain",
+            "both"
+          ]
+        },
+        "period": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 60000
+        },
+        "attack": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60000
+        },
+        "release": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 60000
+        },
+        "cooldown": {
+          "type": "integer",
+          "minimum": 250,
+          "maximum": 60000
+        },
+        "chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "event": {
+          "enum": [
+            "note_on",
+            "note_off",
+            "control_change",
+            "poly_aftertouch",
+            "channel_aftertouch"
+          ]
+        },
+        "zone": {
+          "type": "string"
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 127
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minimum": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "maximum": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "curve": {
+          "enum": [
+            "linear",
+            "progressive",
+            "degressive",
+            "threshold",
+            "fixed"
+          ]
+        }
+      },
+      "required": [
+        "enabled",
+        "trigger",
+        "kind",
+        "targets",
+        "palette",
+        "distribution",
+        "low",
+        "high",
+        "priority",
+        "property",
+        "period",
+        "duration",
+        "attack",
+        "release",
+        "cooldown",
+        "chance",
+        "event",
+        "zone",
+        "channel",
+        "note",
+        "minimum",
+        "maximum",
+        "curve"
+      ]
+    }
+  }
+}
