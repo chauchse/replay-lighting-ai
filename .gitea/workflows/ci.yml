@@ -1,0 +1,10 @@
+name: Validate lighting prompt
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install -r requirements.txt
+      - run: python3 -m unittest discover -s tests
+      - run: python3 scripts/build.py && git diff --exit-code -- dist/
