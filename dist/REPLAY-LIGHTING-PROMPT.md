@@ -16,6 +16,30 @@ Génère toutes les clés requises, sans commentaires ni clés supplémentaires.
 - MIDI: privilégier note_on positif (chaîne Concert observée). zone nommée prioritaire sur canal/note bruts; en brut canal requis, note exacte, pas de plage. Les zones locales doivent être confirmées. Articulations: kick, snare, snare_rim, hihat_closed, hihat_open, hihat_pedal, tom_1, tom_2, tom_3, crash, ride. Les mappings physiques ne sont pas inclus.
 - Fond fixe: fixed; fade mélange les couleurs; breathe varie le gain; pulse impulsion; alternate alternance; chase chenillard; accent réaction ponctuelle. Les autres types autorisés figurent au schéma. Les priorités hautes se composent après les basses. Durées attack/release/duration/cooldown en ms, period en secondes. Le fond utilise interval selon unit. beats/bars: durée minimale 1 s; hits utilise le compteur et fallback. La simulation clavier du Studio ne garantit pas la réaction du moteur Go.
 
+## Convention de représentation des couleurs
+
+Les couleurs utilisent le format [R, G, B, W].
+
+- Rouge : [255, 0, 0, 0]
+- Vert : [0, 255, 0, 0]
+- Bleu : [0, 0, 255, 0]
+- Blanc : [255, 255, 255, 0]
+- Violet : [165, 0, 255, 0]
+- Noir : [0, 0, 0, 0]
+
+Par défaut, le canal W doit rester à 0.
+
+Ne jamais utiliser [0, 0, 0, 255] pour
+représenter le blanc, car cette valeur apparaît
+en noir dans la prévisualisation de Toolbox.
+
+Ces règles s'appliquent aux couleurs de la scène
+et aux palettes partagées.
+
+Vérifier la cohérence entre les couleurs
+demandées et les valeurs RGBW avant de livrer
+le fichier JSON.
+
 ## schemas/scene.schema.json
 
 {
